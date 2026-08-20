@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NeuralCraft — 新一代 AI 创意订阅平台</title>
+  <meta name="description" content="NeuralCraft 是新一代 AI 创意订阅平台，提供 AI 图像生成、视频创作、设计辅助等强大功能。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Header -->
+<header class="header" id="header">
+  <div class="header-inner">
+    <a href="index.html" class="logo"><span class="logo-icon">N</span><span>NeuralCraft</span></a>
+    <nav class="nav-desktop">
+      <a href="#features" class="nav-link">功能</a>
+      <a href="#how-it-works" class="nav-link">流程</a>
+      <a href="pricing.html" class="nav-link">定价</a>
+      <a href="#faq" class="nav-link">常见问题</a>
+    </nav>
+    <div class="header-actions">
+      <a href="login.html" class="btn btn-secondary">登录</a>
+      <a href="trial.html" class="btn btn-primary">免费试用</a>
+    </div>
+    <button class="menu-toggle" id="menuToggle" aria-label="切换菜单"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#features" class="nav-link">功能</a>
+  <a href="#how-it-works" class="nav-link">流程</a>
+  <a href="pricing.html" class="nav-link">定价</a>
+  <a href="#faq" class="nav-link">常见问题</a>
+  <a href="login.html" class="btn btn-secondary btn-lg">登录</a>
+  <a href="trial.html" class="btn btn-primary btn-lg">免费试用</a>
+</div>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-bg">
+    <canvas id="particleCanvas"></canvas>
+    <div class="hero-gradient"></div>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge"><span class="dot"></span>已服务 12,000+ 创作者</div>
+      <h1 class="heading-1 hero-title">用 AI 释放<br><span class="gradient-text">无限创意</span></h1>
+      <p class="hero-desc">NeuralCraft 是新一代 AI 创意订阅平台。一键生成高质量图像、视频与设计，让每个人都能拥有专业级的创作能力。</p>
+      <div class="hero-actions">
+        <a href="trial.html" class="btn btn-primary btn-lg">免费试用 14 天</a>
+        <a href="pricing.html" class="btn btn-secondary btn-lg">查看定价</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item"><span class="stat-value">12K<span class="suffix">+</span></span><span class="stat-label">活跃用户</span></div>
+        <div class="stat-item"><span class="stat-value">2.8M<span class="suffix">+</span></span><span class="stat-label">生成内容</span></div>
+        <div class="stat-item"><span class="stat-value">98<span class="suffix">%</span></span><span class="stat-label">满意度</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-visual-inner" id="visualParticles">
+        <div class="visual-ring"></div>
+        <div class="visual-ring"></div>
+        <div class="visual-ring"></div>
+        <div class="visual-core">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Trust Bar -->
+<section class="trust-bar">
+  <div class="container">
+    <p class="trust-label">受到众多创作者与团队信赖</p>
+    <div class="trust-logos">
+      <span class="trust-logo">ByteDance</span>
+      <span class="trust-logo">Xiaomi</span>
+      <span class="trust-logo">NetEase</span>
+      <span class="trust-logo">Bilibili</span>
+      <span class="trust-logo">Meituan</span>
+      <span class="trust-logo">JD.com</span>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="features section-padding" id="features">
+  <div class="container">
+    <div class="features-header reveal">
+      <div class="eyebrow"><span class="number">FEATURES</span>核心功能</div>
+      <h2 class="heading-2">一站式 AI 创意工作台</h2>
+      <p class="body-text-lg" style="margin-top:var(--space-4)">从灵感萌发到成品输出，NeuralCraft 覆盖创作全流程</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="eyebrow">01</div>
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></div>
+        <h3 class="heading-3 feature-title">AI 图像生成</h3>
+        <p class="feature-desc">基于最新扩散模型，用文字描述即可生成高质量图像。支持多种艺术风格、尺寸与分辨率，满足电商、社交媒体、品牌设计等场景。</p>
+        <ul class="feature-list">
+          <li>文生图 / 图生图</li>
+          <li>20+ 艺术风格</li>
+          <li>最高 4K 分辨率</li>
+        </ul>
+      </div>
+      <div class="feature-card reveal reveal-delay-1">
+        <div class="eyebrow">02</div>
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div>
+        <h3 class="heading-3 feature-title">AI 视频创作</h3>
+        <p class="feature-desc">将静态图像转化为动态视频，或直接用文字生成视频片段。支持智能转场、自动配乐与字幕生成，大幅提升视频制作效率。</p>
+        <ul class="feature-list">
+          <li>图生视频 / 文生视频</li>
+          <li>智能转场与特效</li>
+          <li>自动字幕生成</li>
+        </ul>
+      </div>
+      <div class="feature-card reveal">
+        <div class="eyebrow">03</div>
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
+        <h3 class="heading-3 feature-title">智能设计辅助</h3>
+        <p class="feature-desc">AI 驱动的设计助手，自动生成排版建议、配色方案与视觉优化。支持一键适配多平台尺寸，让设计工作事半功倍。</p>
+        <ul class="feature-list">
+          <li>智能排版建议</li>
+          <li>一键多尺寸适配</li>
+          <li>品牌风格一致性</li>
+        </ul>
+      </div>
+      <div class="feature-card reveal reveal-delay-1">
+        <div class="eyebrow">04</div>
+        <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg></div>
+        <h3 class="heading-3 feature-title">团队协作</h3>
+        <p class="feature-desc">支持多人实时协作、版本管理与权限控制。团队成员可共享资源库、评论反馈，打造高效创意工作流。</p>
+        <ul class="feature-list">
+          <li>实时协作编辑</li>
+          <li>版本历史管理</li>
+          <li>细粒度权限控制</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How It Works -->
+<section class="how-it-works section-padding" id="how-it-works">
+  <div class="container">
+    <div class="how-header reveal">
+      <div class="eyebrow"><span class="number">PROCESS</span>使用流程</div>
+      <h2 class="heading-2">三步开启创作</h2>
+      <p class="body-text-lg" style="margin-top:var(--space-4)">无需复杂学习，即刻上手</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-number">1</div>
+        <h3 class="heading-3 step-title">描述需求</h3>
+        <p class="step-desc">用自然语言描述您想要的内容，或上传参考图片。AI 会理解您的意图。</p>
+      </div>
+      <div class="step reveal reveal-delay-1">
+        <div class="step-number">2</div>
+        <h3 class="heading-3 step-title">选择风格</h3>
+        <p class="step-desc">从丰富的风格模板库中选择，或自定义参数调整生成效果。</p>
+      </div>
+      <div class="step reveal reveal-delay-2">
+        <div class="step-number">3</div>
+        <h3 class="heading-3 step-title">获取成果</h3>
+        <p class="step-desc">秒级生成，支持批量导出。不满意可无限次重新生成，直到完美。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Capabilities -->
+<section class="capabilities section-padding">
+  <div class="container">
+    <div class="capabilities-header reveal">
+      <div class="eyebrow"><span class="number">CAPABILITIES</span>能力矩阵</div>
+      <h2 class="heading-2">全场景覆盖</h2>
+      <p class="body-text-lg" style="margin-top:var(--space-4)">无论您是个人创作者还是企业团队，都能找到合适的解决方案</p>
+    </div>
+    <div class="capabilities-grid">
+      <div class="capability-item reveal">
+        <div class="capability-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/></svg></div>
+        <h4>电商商品图</h4>
+        <p>一键生成商品主图、详情页与广告素材</p>
+      </div>
+      <div class="capability-item reveal reveal-delay-1">
+        <div class="capability-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg></div>
+        <h4>社交媒体</h4>
+        <p>适配各平台尺寸的图文与视频内容</p>
+      </div>
+      <div class="capability-item reveal reveal-delay-2">
+        <div class="capability-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+        <h4>品牌设计</h4>
+        <p>Logo、VI 系统、品牌手册智能生成</p>
+      </div>
+      <div class="capability-item reveal reveal-delay-3">
+        <div class="capability-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+        <h4>营销素材</h4>
+        <p>海报、Banner、落地页一键产出</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing -->
+<section class="pricing section-padding" id="pricing">
+  <div class="container">
+    <div class="pricing-header reveal">
+      <div class="eyebrow"><span class="number">PRICING</span>定价方案</div>
+      <h2 class="heading-2">简单透明的定价</h2>
+      <p class="body-text-lg" style="margin-top:var(--space-4)">选择适合您的方案，随时升级或降级</p>
+    </div>
+    <div class="pricing-toggle reveal">
+      <span class="toggle-label active" id="monthlyLabel">月付</span>
+      <button class="toggle-switch" id="pricingToggle" aria-label="切换月付/年付"><span class="thumb"></span></button>
+      <span class="toggle-label" id="yearlyLabel">年付 <span class="save-badge">省 20%</span></span>
+    </div>
+    <div class="pricing-grid">
+      <div class="pricing-card reveal">
+        <span class="pricing-badge">入门</span>
+        <h3 class="pricing-name heading-3">Starter</h3>
+        <p class="pricing-desc">适合个人创作者和小型项目</p>
+        <div class="pricing-price" data-monthly="49" data-yearly="39"><span class="currency">¥</span><span class="amount">49</span><span class="period">/月</span></div>
+        <ul class="pricing-features">
+          <li class="included"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>每月 100 次生成额度</li>
+          <li class="included"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>基础风格模板库</li>
+          <li class="included"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>标准分辨率输出</li>
+          <li class="included"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>邮件支持</li>
+          <li class="not-included"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>批量处理功能</li>
+        </ul>
+        <a href="pricing.html?plan=starter" class="btn btn-secondary btn-lg pricing-cta">选择 Starter</a>
+      </div>
+      <div class="pricing-card featured reveal reveal-delay-1">
+        <span class="pricing-badge">最受欢迎</span>
+        <h3 class="pricing-name heading-3">Pro</h3>
+        <p class="pricing-desc">适合专业创作者和成长中的团队</p>
+        <div class="pricing-price" data-monthly="149" data-yearly="119"><span class="currency">¥</span><span class="amount">149</span><span class="period">/月</span></div>
+        <ul class="pricing-features">
+          <li class="included"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>每月 500 次生成额度</li>
+          <li class="included"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>全部风格模板库</li>
+          <li class="included"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>4K 高清输出</li>
+          <li class="included"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>批量处理功能</li>
+          <li class="included"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>优先客服支持</li>
+        </ul>
+        <a href="pricing.html?plan=pro" class="btn btn-primary btn-lg pricing-cta">选择 Pro</a>
+      </div>
+      <div class="pricing-card reveal reveal-delay-2">
+        <span class="pricing-badge">企业版</span>
+        <h3 class="pricing-name heading-3">Enterprise</h3>
+        <p class="pricing-desc">适合大型团队和企业级需求</p>
+        <div class="pricing-price" data-monthly="499" data-yearly="399"><span class="currency">¥</span><span class="amount">499</span><span class="period">/月</span></div>
+        <ul class="pricing-features">
+          <li class="included"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>无限生成额度</li>
+          <li class="included"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>全部高级功能</li>
+          <li class="included"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>API 访问与集成</li>
+          <li class="included"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>专属客户经理</li>
+          <li class="included"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>自定义模型训练</li>
+        </ul>
+        <a href="contact.html" class="btn btn-secondary btn-lg pricing-cta">联系销售</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials section-padding">
+  <div class="container">
+    <div class="testimonials-header reveal">
+      <div class="eyebrow"><span class="number">TESTIMONIALS</span>用户评价</div>
+      <h2 class="heading-2">创作者们怎么说</h2>
+    </div>
+    <div class="testimonials-slider reveal">
+      <div class="testimonial-track" id="testimonialTrack">
+        <div class="testimonial-card">
+          <p class="testimonial-quote">NeuralCraft 让我的电商店铺图片质量提升了不止一个档次。以前请设计师一周的工作，现在几分钟就能搞定。</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">林</div>
+            <span class="testimonial-name">林晓雯</span>
+            <span class="testimonial-role">电商店主 · 月销百万</span>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <p class="testimonial-quote">作为独立设计师，NeuralCraft 是我效率提升的秘密武器。客户交付周期缩短了 60%，收入反而翻了一番。</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">赵</div>
+            <span class="testimonial-name">赵明轩</span>
+            <span class="testimonial-role">自由设计师</span>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <p class="testimonial-quote">我们团队用 NeuralCraft 批量生成社交媒体内容，每周节省了至少 20 小时的人力成本。ROI 非常可观。</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">孙</div>
+            <span class="testimonial-name">孙雅婷</span>
+            <span class="testimonial-role">某科技公司市场总监</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonials-nav">
+        <button id="prevTestimonial" aria-label="上一条评价"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <div class="testimonials-dots" id="testimonialDots">
+          <button class="active" aria-label="第1条"></button>
+          <button aria-label="第2条"></button>
+          <button aria-label="第3条"></button>
+        </div>
+        <button id="nextTestimonial" aria-label="下一条评价"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq section-padding" id="faq">
+  <div class="container">
+    <div class="faq-header reveal">
+      <div class="eyebrow"><span class="number">FAQ</span>常见问题</div>
+      <h2 class="heading-2">有疑问？我们来解答</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item reveal">
+        <button class="faq-question">
+          <h4>免费试用需要绑定信用卡吗？</h4>
+          <span class="faq-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </button>
+        <div class="faq-answer"><p>不需要。我们的 14 天免费试用无需绑定信用卡，注册即可立即使用全部 Pro 功能。试用期结束前随时可取消，不会产生任何费用。</p></div>
+      </div>
+      <div class="faq-item reveal reveal-delay-1">
+        <button class="faq-question">
+          <h4>生成内容的版权归属如何？</h4>
+          <span class="faq-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </button>
+        <div class="faq-answer"><p>您拥有通过 NeuralCraft 生成内容的完整商业使用权。您可以将其用于个人或商业项目，无需额外授权。具体条款请参见我们的服务条款。</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question">
+          <h4>可以随时升级或降级方案吗？</h4>
+          <span class="faq-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </button>
+        <div class="faq-answer"><p>可以。您可以随时在账户设置中更改订阅方案。升级立即生效，降级在当前计费周期结束后生效。按剩余天数比例退款。</p></div>
+      </div>
+      <div class="faq-item reveal reveal-delay-1">
+        <button class="faq-question">
+          <h4>支持哪些支付方式？</h4>
+          <span class="faq-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </button>
+        <div class="faq-answer"><p>目前支持支付宝、微信支付和国内主流银行卡。企业版客户还支持对公转账。更多支付方式正在接入中。</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-question">
+          <h4>如何申请企业版定制服务？</h4>
+          <span class="faq-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </button>
+        <div class="faq-answer"><p>企业版支持 API 接入、自定义模型训练、专属部署等高级服务。请通过联系页面或发送邮件至 enterprise@neuralcraft.cn 与我们的销售团队取得联系。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section section-padding">
+  <div class="container">
+    <div class="cta-inner reveal">
+      <h2 class="heading-2 cta-title">准备好释放创意了吗？</h2>
+      <p class="cta-desc">加入 12,000+ 创作者，用 AI 重新定义创作效率</p>
+      <div class="cta-actions">
+        <a href="trial.html" class="btn btn-primary btn-lg">免费试用 14 天</a>
+        <a href="pricing.html" class="btn btn-secondary btn-lg">查看定价</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo"><span class="logo-icon">N</span><span>NeuralCraft</span></a>
+        <p>新一代 AI 创意订阅平台，让每个人都能拥有专业级的设计与内容生产能力。</p>
+        <div class="footer-social">
+          <a href="#" aria-label="微信" onclick="showToast('关注微信公众号：NeuralCraft');return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a3 3 0 1 0 6 0 3 3 0 0 0-6 0"/><path d="M5.5 5.5A7.5 7.5 0 0 1 12 2a7.5 7.5 0 0 1 6.5 3.5"/><path d="M2 12a7.5 7.5 0 0 1 3.5-6.5"/><path d="M22 12a7.5 7.5 0 0 1-3.5 6.5"/></svg></a>
+          <a href="#" aria-label="微博" onclick="showToast('关注微博：@NeuralCraft官方');return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4"/><path d="M12 18v4"/><path d="m4.93 4.93 2.83 2.83"/><path d="m16.24 16.24 2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/><path d="m4.93 19.07 2.83-2.83"/><path d="m16.24 7.76 2.83-2.83"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col"><h4>产品</h4><ul><li><a href="index.html#features">功能特性</a></li><li><a href="pricing.html">定价方案</a></li><li><a href="#" onclick="showToast('更新日志即将发布');return false">更新日志</a></li><li><a href="#" onclick="showToast('API 文档开发中');return false">API 文档</a></li></ul></div>
+      <div class="footer-col"><h4>资源</h4><ul><li><a href="#" onclick="showToast('帮助中心即将上线');return false">帮助中心</a></li><li><a href="#" onclick="showToast('教程制作中');return false">使用教程</a></li><li><a href="#" onclick="showToast('社区论坛筹备中');return false">社区论坛</a></li><li><a href="#" onclick="showToast('博客即将上线');return false">博客</a></li></ul></div>
+      <div class="footer-col"><h4>公司</h4><ul><li><a href="about.html">关于我们</a></li><li><a href="careers.html">加入我们</a></li><li><a href="contact.html">联系我们</a></li><li><a href="privacy.html">隐私政策</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p> NeuralCraft. 保留所有权利。</p>
+      <div class="footer-bottom-links"><a href="terms.html">服务条款</a><a href="privacy.html">隐私政策</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/common.js"></script>
+<script>
+(function(){
+  // Particle Background (Canvas)
+  const canvas=document.getElementById('particleCanvas');
+  if(canvas){
+    const ctx=canvas.getContext('2d');
+    let particles=[],animationId=null,mouseX=0,mouseY=0,isActive=true;
+    function resizeCanvas(){const hero=canvas.closest('.hero');if(hero){canvas.width=hero.offsetWidth;canvas.height=hero.offsetHeight;}}
+    class Particle{constructor(){this.reset();}reset(){this.x=Math.random()*canvas.width;this.y=Math.random()*canvas.height;this.size=Math.random()*2+0.5;this.speedX=(Math.random()-0.5)*0.3;this.speedY=(Math.random()-0.5)*0.3;this.opacity=Math.random()*0.5+0.1;this.isGold=Math.random()>0.7;}update(){this.x+=this.speedX;this.y+=this.speedY;const dx=mouseX-this.x,dy=mouseY-this.y,dist=Math.sqrt(dx*dx+dy*dy);if(dist<120){const force=(120-dist)/120;this.x-=dx*force*0.02;this.y-=dy*force*0.02;}if(this.x<0||this.x>canvas.width||this.y<0||this.y>canvas.height)this.reset();}draw(){ctx.beginPath();ctx.arc(this.x,this.y,this.size,0,Math.PI*2);ctx.fillStyle=this.isGold?`rgba(201,162,39,${this.opacity})`:`rgba(240,242,245,${this.opacity*0.4})`;ctx.fill();}}
+    function initParticles(){particles=[];const count=Math.min(80,Math.floor((canvas.width*canvas.height)/12000));for(let i=0;i<count;i++)particles.push(new Particle());}
+    function drawConnections(){for(let i=0;i<particles.length;i++)for(let j=i+1;j<particles.length;j++){const dx=particles[i].x-particles[j].x,dy=particles[i].y-particles[j].y,dist=Math.sqrt(dx*dx+dy*dy);if(dist<100){ctx.beginPath();ctx.moveTo(particles[i].x,particles[i].y);ctx.lineTo(particles[j].x,particles[j].y);ctx.strokeStyle=`rgba(201,162,39,${0.08*(1-dist/100)})`;ctx.lineWidth=0.5;ctx.stroke();}}}
+    function animate(){if(!isActive)return;ctx.clearRect(0,0,canvas.width,canvas.height);particles.forEach(p=>{p.update();p.draw();});drawConnections();animationId=requestAnimationFrame(animate);}
+    const heroObserver=new IntersectionObserver((entries)=>{entries.forEach(entry=>{isActive=entry.isIntersecting;if(isActive&&!animationId)animate();});},{threshold:0.1});heroObserver.observe(canvas.closest('.hero'));
+    canvas.addEventListener('mousemove',(e)=>{const rect=canvas.getBoundingClientRect();mouseX=e.clientX-rect.left;mouseY=e.clientY-rect.top;});
+    canvas.addEventListener('mouseleave',()=>{mouseX=-1000;mouseY=-1000;});
+    resizeCanvas();initParticles();animate();window.addEventListener('resize',()=>{resizeCanvas();initParticles();});
+  }
+  // Hero Visual Particles
+  const visualParticles=document.getElementById('visualParticles');
+  if(visualParticles){for(let i=0;i<12;i++){const p=document.createElement('div');p.className='particle';const angle=(i/12)*Math.PI*2,radius=45+Math.random()*15;p.style.left=`${50+Math.cos(angle)*radius}%`;p.style.top=`${50+Math.sin(angle)*radius}%`;p.style.animationDelay=`${Math.random()*3}s`;p.style.animation=`pulse-dot ${2+Math.random()*2}s ease-in-out infinite`;visualParticles.appendChild(p);}}
+  // Pricing Toggle
+  const pricingToggle=document.getElementById('pricingToggle');
+  const monthlyLabel=document.getElementById('monthlyLabel');
+  const yearlyLabel=document.getElementById('yearlyLabel');
+  let isYearly=false;
+  if(pricingToggle){
+    pricingToggle.addEventListener('click',()=>{
+      isYearly=!isYearly;pricingToggle.classList.toggle('yearly',isYearly);monthlyLabel.classList.toggle('active',!isYearly);yearlyLabel.classList.toggle('active',isYearly);
+      document.querySelectorAll('.pricing-price').forEach(priceEl=>{const amount=priceEl.querySelector('.amount');const period=priceEl.querySelector('.period');const monthly=priceEl.dataset.monthly;const yearly=priceEl.dataset.yearly;if(isYearly){amount.textContent=yearly;period.textContent='/月（年付）';}else{amount.textContent=monthly;period.textContent='/月';}});
+    });
+  }
+  // Testimonials Slider
+  const track=document.getElementById('testimonialTrack');
+  const dots=document.getElementById('testimonialDots');
+  const prevBtn=document.getElementById('prevTestimonial');
+  const nextBtn=document.getElementById('nextTestimonial');
+  let currentSlide=0,totalSlides=3;
+  function goToSlide(index){if(index<0)index=totalSlides-1;if(index>=totalSlides)index=0;currentSlide=index;if(track)track.style.transform=`translateX(-${currentSlide*100}%)`;if(dots)dots.querySelectorAll('button').forEach((dot,i)=>dot.classList.toggle('active',i===currentSlide));}
+  if(prevBtn)prevBtn.addEventListener('click',()=>goToSlide(currentSlide-1));if(nextBtn)nextBtn.addEventListener('click',()=>goToSlide(currentSlide+1));
+  if(dots)dots.querySelectorAll('button').forEach((dot,i)=>dot.addEventListener('click',()=>goToSlide(i)));
+  let slideInterval=setInterval(()=>goToSlide(currentSlide+1),6000);
+  if(track){track.addEventListener('mouseenter',()=>clearInterval(slideInterval));track.addEventListener('mouseleave',()=>{slideInterval=setInterval(()=>goToSlide(currentSlide+1),6000);});}
+  // FAQ Accordion
+  document.querySelectorAll('.faq-question').forEach(question=>{question.addEventListener('click',()=>{const item=question.closest('.faq-item');const wasActive=item.classList.contains('active');document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('active'));if(!wasActive)item.classList.add('active');});});
+  // Parallax
+  const heroVisual=document.querySelector('.hero-visual-inner');
+  if(heroVisual){let parallaxTicking=false;window.addEventListener('scroll',()=>{if(!parallaxTicking){requestAnimationFrame(()=>{const scrollY=window.scrollY;const heroHeight=document.querySelector('.hero').offsetHeight;if(scrollY<heroHeight)heroVisual.style.transform=`translateY(${scrollY*0.15}px)`;parallaxTicking=false;});parallaxTicking=true;}});}
+  // Trust Logos Marquee (mobile)
+  const trustLogos=document.querySelector('.trust-logos');
+  if(trustLogos&&window.innerWidth<=768){const logos=trustLogos.innerHTML;trustLogos.innerHTML=logos+logos;trustLogos.style.overflow='hidden';trustLogos.style.maskImage='linear-gradient(90deg,transparent,black 10%,black 90%,transparent)';trustLogos.style.webkitMaskImage='linear-gradient(90deg,transparent,black 10%,black 90%,transparent)';let scrollPos=0;const speed=0.5;function marquee(){scrollPos+=speed;const halfWidth=trustLogos.scrollWidth/2;if(scrollPos>=halfWidth)scrollPos=0;trustLogos.scrollLeft=scrollPos;requestAnimationFrame(marquee);}marquee();}
+})();
+</script>
+</body>
+</html>

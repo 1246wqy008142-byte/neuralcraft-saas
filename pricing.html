@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>订阅方案 — NeuralCraft</title>
+  <meta name="description" content="选择适合您的 NeuralCraft 订阅方案，开启 AI 创意之旅。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .pricing-flow{max-width:960px;margin:0 auto}
+    .pricing-flow-step{display:none}
+    .pricing-flow-step.active{display:block}
+    .plan-card-selected{border-color:var(--accent-gold) !important;background:linear-gradient(180deg,var(--bg-card) 0%,rgba(201,162,39,0.05) 100%) !important;box-shadow:var(--shadow-gold) !important}
+    .plan-select-btn{background:transparent;border:1px solid var(--border-default);color:var(--text-secondary);padding:var(--space-2) var(--space-5);border-radius:8px;font-size:var(--text-sm);font-weight:600;cursor:pointer;transition:all var(--duration-normal)}
+    .plan-select-btn:hover{border-color:var(--accent-gold);color:var(--accent-gold)}
+    .plan-select-btn.selected{background:var(--accent-gold);border-color:var(--accent-gold);color:var(--bg-primary)}
+    .order-summary{background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:16px;padding:var(--space-6);position:sticky;top:100px}
+    .order-row{display:flex;justify-content:space-between;padding:var(--space-3) 0;border-bottom:1px solid var(--border-subtle);font-size:var(--text-sm)}
+    .order-row:last-child{border-bottom:none}
+    .order-row.total{font-weight:600;font-size:var(--text-base);color:var(--text-primary);padding-top:var(--space-4);margin-top:var(--space-2);border-top:1px solid var(--border-default)}
+    .payment-method{display:flex;gap:var(--space-3);margin-bottom:var(--space-5);flex-wrap:wrap}
+    .payment-option{padding:var(--space-4) var(--space-5);background:var(--bg-input);border:1px solid var(--border-subtle);border-radius:12px;cursor:pointer;transition:all var(--duration-normal);display:flex;align-items:center;gap:var(--space-3);min-width:140px}
+    .payment-option:hover{border-color:var(--border-hover)}
+    .payment-option.selected{border-color:var(--accent-gold);background:rgba(201,162,39,0.05)}
+    .payment-option .check{width:20px;height:20px;border-radius:50%;border:2px solid var(--border-default);display:flex;align-items:center;justify-content:center;transition:all var(--duration-normal)}
+    .payment-option.selected .check{border-color:var(--accent-gold);background:var(--accent-gold)}
+    .payment-option.selected .check::after{content:'';width:6px;height:6px;border-radius:50%;background:var(--bg-primary)}
+    .success-icon{width:80px;height:80px;border-radius:50%;background:rgba(80,200,120,0.15);display:flex;align-items:center;justify-content:center;margin:0 auto var(--space-6)}
+    .success-icon svg{color:var(--accent-green);width:40px;height:40px}
+  </style>
+</head>
+<body>
+  <header class="header" id="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo"><span class="logo-icon">N</span><span>NeuralCraft</span></a>
+      <nav class="nav-desktop">
+        <a href="index.html#features" class="nav-link">功能</a>
+        <a href="index.html#how-it-works" class="nav-link">流程</a>
+        <a href="pricing.html" class="nav-link active">定价</a>
+        <a href="index.html#faq" class="nav-link">常见问题</a>
+      </nav>
+      <div class="header-actions">
+        <a href="login.html" class="btn btn-secondary">登录</a>
+        <a href="trial.html" class="btn btn-primary">免费试用</a>
+      </div>
+      <button class="menu-toggle" id="menuToggle" aria-label="切换菜单"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html#features" class="nav-link">功能</a>
+    <a href="index.html#how-it-works" class="nav-link">流程</a>
+    <a href="pricing.html" class="nav-link">定价</a>
+    <a href="index.html#faq" class="nav-link">常见问题</a>
+    <a href="login.html" class="btn btn-secondary btn-lg">登录</a>
+    <a href="trial.html" class="btn btn-primary btn-lg">免费试用</a>
+  </div>
+
+  <main class="page-content">
+    <section class="page-header">
+      <div class="page-header-inner">
+        <div class="eyebrow"><span class="number">PRICING</span>订阅方案</div>
+        <h1 class="heading-2">选择适合您的方案</h1>
+        <p class="body-text-lg" style="margin-top:var(--space-4)">灵活的订阅计划，随时升级或降级</p>
+      </div>
+    </section>
+
+    <section class="section-padding" style="padding-top:0">
+      <div class="container">
+        <div class="pricing-flow">
+          <!-- Stepper -->
+          <div class="stepper" id="stepper">
+            <div class="stepper-step">
+              <div class="stepper-dot active" id="stepDot1">1</div>
+              <span style="font-size:var(--text-xs);color:var(--text-muted);margin-left:var(--space-1)">选择方案</span>
+            </div>
+            <div class="stepper-line" id="stepLine1"></div>
+            <div class="stepper-step">
+              <div class="stepper-dot" id="stepDot2">2</div>
+              <span style="font-size:var(--text-xs);color:var(--text-muted);margin-left:var(--space-1)">确认订单</span>
+            </div>
+            <div class="stepper-line" id="stepLine2"></div>
+            <div class="stepper-step">
+              <div class="stepper-dot" id="stepDot3">3</div>
+              <span style="font-size:var(--text-xs);color:var(--text-muted);margin-left:var(--space-1)">支付完成</span>
+            </div>
+          </div>
+
+          <!-- Step 1: Select Plan -->
+          <div class="pricing-flow-step active" id="step1">
+            <div class="pricing-toggle" style="margin-bottom:var(--space-10)">
+              <span class="toggle-label active" id="monthlyLabel">月付</span>
+              <button class="toggle-switch" id="pricingToggle" aria-label="切换月付/年付"><span class="thumb"></span></button>
+              <span class="toggle-label" id="yearlyLabel">年付 <span class="save-badge">省 20%</span></span>
+            </div>
+            <div class="pricing-grid">
+              <div class="pricing-card" id="planStarter" data-plan="starter" data-monthly="49" data-yearly="39">
+                <span class="pricing-badge">入门</span>
+                <h3 class="pricing-name heading-3">Starter</h3>
+                <p class="pricing-desc">适合个人创作者和小型项目</p>
+                <div class="pricing-price"><span class="currency">¥</span><span class="amount plan-amount">49</span><span class="period plan-period">/月</span></div>
+                <ul class="pricing-features">
+                  <li class="included"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>每月 100 次生成额度</li>
+                  <li class="included"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>基础风格模板库</li>
+                  <li class="included"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>标准分辨率输出</li>
+                  <li class="included"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>邮件支持</li>
+                  <li class="not-included"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>批量处理功能</li>
+                </ul>
+                <button class="plan-select-btn selected" onclick="selectPlan('starter')" style="width:100%">已选择</button>
+              </div>
+              <div class="pricing-card featured plan-card-selected" id="planPro" data-plan="pro" data-monthly="149" data-yearly="119">
+                <span class="pricing-badge">最受欢迎</span>
+                <h3 class="pricing-name heading-3">Pro</h3>
+                <p class="pricing-desc">适合专业创作者和成长中的团队</p>
+                <div class="pricing-price"><span class="currency">¥</span><span class="amount plan-amount">149</span><span class="period plan-period">/月</span></div>
+                <ul class="pricing-features">
+                  <li class="included"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>每月 500 次生成额度</li>
+                  <li class="included"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>全部风格模板库</li>
+                  <li class="included"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>4K 高清输出</li>
+                  <li class="included"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>批量处理功能</li>
+                  <li class="included"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>优先客服支持</li>
+                </ul>
+                <button class="plan-select-btn selected" onclick="selectPlan('pro')" style="width:100%">已选择</button>
+              </div>
+              <div class="pricing-card" id="planEnterprise" data-plan="enterprise" data-monthly="499" data-yearly="399">
+                <span class="pricing-badge">企业版</span>
+                <h3 class="pricing-name heading-3">Enterprise</h3>
+                <p class="pricing-desc">适合大型团队和企业级需求</p>
+                <div class="pricing-price"><span class="currency">¥</span><span class="amount plan-amount">499</span><span class="period plan-period">/月</span></div>
+                <ul class="pricing-features">
+                  <li class="included"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>无限生成额度</li>
+                  <li class="included"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>全部高级功能</li>
+                  <li class="included"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>API 访问与集成</li>
+                  <li class="included"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>专属客户经理</li>
+                  <li class="included"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>自定义模型训练</li>
+                </ul>
+                <button class="plan-select-btn" onclick="selectPlan('enterprise')" style="width:100%">选择此方案</button>
+              </div>
+            </div>
+            <div style="text-align:center;margin-top:var(--space-8)">
+              <button class="btn btn-primary btn-lg" id="goToStep2" onclick="goToStep(2)">下一步：确认订单</button>
+            </div>
+          </div>
+
+          <!-- Step 2: Confirm Order -->
+          <div class="pricing-flow-step" id="step2">
+            <div style="display:grid;grid-template-columns:1.5fr 1fr;gap:var(--space-8);align-items:start">
+              <div>
+                <h2 class="heading-3" style="margin-bottom:var(--space-6)">确认订单信息</h2>
+                <form id="orderForm">
+                  <div class="form-group">
+                    <label class="form-label">邮箱地址 <span class="required">*</span></label>
+                    <input type="email" class="form-input" id="orderEmail" placeholder="name@example.com" required>
+                    <span class="form-error">请输入有效的邮箱地址</span>
+                  </div>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4)">
+                    <div class="form-group">
+                      <label class="form-label">姓 <span class="required">*</span></label>
+                      <input type="text" class="form-input" id="orderLastName" placeholder="张" required>
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label">名 <span class="required">*</span></label>
+                      <input type="text" class="form-input" id="orderFirstName" placeholder="三" required>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">公司名称（选填）</label>
+                    <input type="text" class="form-input" id="orderCompany" placeholder="您的公司或团队名称">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">支付方式 <span class="required">*</span></label>
+                    <div class="payment-method">
+                      <div class="payment-option selected" data-payment="alipay" onclick="selectPayment(this)">
+                        <div class="check"></div>
+                        <span style="font-size:var(--text-sm);font-weight:500">支付宝</span>
+                      </div>
+                      <div class="payment-option" data-payment="wechat" onclick="selectPayment(this)">
+                        <div class="check"></div>
+                        <span style="font-size:var(--text-sm);font-weight:500">微信支付</span>
+                      </div>
+                      <div class="payment-option" data-payment="card" onclick="selectPayment(this)">
+                        <div class="check"></div>
+                        <span style="font-size:var(--text-sm);font-weight:500">银行卡</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label class="checkbox">
+                      <input type="checkbox" id="orderAgree" required>
+                      <span>我同意 <a href="terms.html" target="_blank">服务条款</a> 和自动续费协议。可随时在账户设置中取消。</span>
+                    </label>
+                  </div>
+                  <div style="display:flex;gap:var(--space-3)">
+                    <button type="button" class="btn btn-secondary" onclick="goToStep(1)">返回修改</button>
+                    <button type="submit" class="btn btn-primary btn-lg" id="payBtn" style="flex:1">确认支付</button>
+                  </div>
+                </form>
+              </div>
+              <div class="order-summary">
+                <h3 style="font-size:var(--text-lg);font-weight:600;margin-bottom:var(--space-4)">订单摘要</h3>
+                <div class="order-row"><span style="color:var(--text-secondary)" id="summaryPlanName">Pro 方案</span><span style="color:var(--text-primary);font-weight:600" id="summaryPlanPrice">¥149/月</span></div>
+                <div class="order-row"><span style="color:var(--text-secondary)">计费周期</span><span style="color:var(--text-primary)" id="summaryBilling">月付</span></div>
+                <div class="order-row"><span style="color:var(--text-secondary)">优惠</span><span style="color:var(--accent-green)" id="summaryDiscount">-</span></div>
+                <div class="order-row total"><span>应付金额</span><span style="color:var(--accent-gold);font-size:var(--text-xl)" id="summaryTotal">¥149</span></div>
+                <p style="font-size:var(--text-xs);color:var(--text-muted);margin-top:var(--space-4)">订阅将自动续费，可随时取消。7 天无理由退款保证。</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3: Success -->
+          <div class="pricing-flow-step" id="step3">
+            <div style="text-align:center;max-width:480px;margin:0 auto;padding:var(--space-10) 0">
+              <div class="success-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <h2 class="heading-2" style="margin-bottom:var(--space-3)">支付成功！</h2>
+              <p style="color:var(--text-secondary);margin-bottom:var(--space-6)">感谢您的订阅。确认邮件已发送至您的邮箱，请查收。</p>
+              <div style="background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:12px;padding:var(--space-6);margin-bottom:var(--space-6);text-align:left">
+                <div class="order-row"><span style="color:var(--text-secondary)">订单号</span><span style="font-family:var(--font-mono);font-size:var(--text-sm)" id="successOrderId">NC-20260819-XXXXX</span></div>
+                <div class="order-row"><span style="color:var(--text-secondary)">方案</span><span id="successPlan">Pro</span></div>
+                <div class="order-row"><span style="color:var(--text-secondary)">有效期至</span><span id="successExpiry">2026 年 9 月 19 日</span></div>
+              </div>
+              <div style="display:flex;gap:var(--space-3);justify-content:center">
+                <a href="index.html" class="btn btn-primary btn-lg">开始使用</a>
+                <a href="login.html" class="btn btn-secondary btn-lg">管理账户</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo"><span class="logo-icon">N</span><span>NeuralCraft</span></a>
+          <p>新一代 AI 创意订阅平台，让每个人都能拥有专业级的设计与内容生产能力。</p>
+          <div class="footer-social">
+            <a href="#" aria-label="微信" onclick="showToast('关注微信公众号：NeuralCraft');return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a3 3 0 1 0 6 0 3 3 0 0 0-6 0"/><path d="M5.5 5.5A7.5 7.5 0 0 1 12 2a7.5 7.5 0 0 1 6.5 3.5"/><path d="M2 12a7.5 7.5 0 0 1 3.5-6.5"/><path d="M22 12a7.5 7.5 0 0 1-3.5 6.5"/></svg></a>
+            <a href="#" aria-label="微博" onclick="showToast('关注微博：@NeuralCraft官方');return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4"/><path d="M12 18v4"/><path d="m4.93 4.93 2.83 2.83"/><path d="m16.24 16.24 2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/><path d="m4.93 19.07 2.83-2.83"/><path d="m16.24 7.76 2.83-2.83"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-col"><h4>产品</h4><ul><li><a href="index.html#features">功能特性</a></li><li><a href="pricing.html">定价方案</a></li><li><a href="#" onclick="showToast('更新日志即将发布');return false">更新日志</a></li><li><a href="#" onclick="showToast('API 文档开发中');return false">API 文档</a></li></ul></div>
+        <div class="footer-col"><h4>资源</h4><ul><li><a href="#" onclick="showToast('帮助中心即将上线');return false">帮助中心</a></li><li><a href="#" onclick="showToast('教程制作中');return false">使用教程</a></li><li><a href="#" onclick="showToast('社区论坛筹备中');return false">社区论坛</a></li><li><a href="#" onclick="showToast('博客即将上线');return false">博客</a></li></ul></div>
+        <div class="footer-col"><h4>公司</h4><ul><li><a href="about.html">关于我们</a></li><li><a href="careers.html">加入我们</a></li><li><a href="contact.html">联系我们</a></li><li><a href="privacy.html">隐私政策</a></li></ul></div>
+      </div>
+      <div class="footer-bottom">
+        <p> NeuralCraft. 保留所有权利。</p>
+        <div class="footer-bottom-links"><a href="terms.html">服务条款</a><a href="privacy.html">隐私政策</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script>
+  (function(){
+    let currentStep=1;
+    let selectedPlan='pro';
+    let isYearly=false;
+    const planData={starter:{name:'Starter',monthly:49,yearly:39},pro:{name:'Pro',monthly:149,yearly:119},enterprise:{name:'Enterprise',monthly:499,yearly:399}};
+
+    // Toggle billing
+    const toggle=document.getElementById('pricingToggle');
+    const monthlyLabel=document.getElementById('monthlyLabel');
+    const yearlyLabel=document.getElementById('yearlyLabel');
+    if(toggle){
+      toggle.addEventListener('click',()=>{
+        isYearly=!isYearly;
+        toggle.classList.toggle('yearly',isYearly);
+        monthlyLabel.classList.toggle('active',!isYearly);
+        yearlyLabel.classList.toggle('active',isYearly);
+        document.querySelectorAll('.pricing-card').forEach(card=>{
+          const amount=card.querySelector('.plan-amount');
+          const period=card.querySelector('.plan-period');
+          const monthly=card.dataset.monthly;
+          const yearly=card.dataset.yearly;
+          if(isYearly){amount.textContent=yearly;period.textContent='/月（年付）';}
+          else{amount.textContent=monthly;period.textContent='/月';}
+        });
+        updateSummary();
+      });
+    }
+
+    window.selectPlan=function(plan){
+      selectedPlan=plan;
+      document.querySelectorAll('.pricing-card').forEach(card=>{
+        card.classList.remove('plan-card-selected');
+        const btn=card.querySelector('.plan-select-btn');
+        if(card.dataset.plan===plan){card.classList.add('plan-card-selected');btn.classList.add('selected');btn.textContent='已选择';}
+        else{btn.classList.remove('selected');btn.textContent='选择此方案';}
+      });
+      updateSummary();
+    };
+
+    function updateSummary(){
+      const plan=planData[selectedPlan];
+      const price=isYearly?plan.yearly:plan.monthly;
+      const period=isYearly?'年付':'月付';
+      document.getElementById('summaryPlanName').textContent=plan.name+' 方案';
+      document.getElementById('summaryPlanPrice').textContent='¥'+price+'/月';
+      document.getElementById('summaryBilling').textContent=period;
+      if(isYearly){document.getElementById('summaryDiscount').textContent='省 20%';document.getElementById('summaryDiscount').style.color='var(--accent-green)'}
+      else{document.getElementById('summaryDiscount').textContent='-';document.getElementById('summaryDiscount').style.color='var(--text-secondary)'}
+      const months=isYearly?12:1;
+      document.getElementById('summaryTotal').textContent='¥'+(price*months);
+    }
+
+    window.selectPayment=function(el){
+      document.querySelectorAll('.payment-option').forEach(o=>o.classList.remove('selected'));
+      el.classList.add('selected');
+    };
+
+    window.goToStep=function(step){
+      document.getElementById('step'+currentStep).classList.remove('active');
+      document.getElementById('step'+step).classList.add('active');
+      // Update stepper
+      for(let i=1;i<=3;i++){
+        const dot=document.getElementById('stepDot'+i);
+        const line=document.getElementById('stepLine'+i);
+        if(i<step){dot.classList.add('completed');dot.textContent='✓';dot.style.fontSize='12px';if(line)line.classList.add('active');}
+        else if(i===step){dot.classList.add('active');dot.textContent=i;if(line)line.classList.remove('active');}
+        else{dot.classList.remove('active','completed');dot.textContent=i;if(line)line.classList.remove('active');}
+      }
+      currentStep=step;
+      window.scrollTo({top:0,behavior:'smooth'});
+    };
+
+    // Order form
+    document.getElementById('orderForm').addEventListener('submit',function(e){
+      e.preventDefault();
+      let valid=true;
+      const email=document.getElementById('orderEmail');
+      const lastName=document.getElementById('orderLastName');
+      const firstName=document.getElementById('orderFirstName');
+      const agree=document.getElementById('orderAgree');
+      [email,lastName,firstName].forEach(clearFieldError);
+      if(!validateEmail(email.value)){showFieldError(email,'请输入有效的邮箱地址');valid=false;}
+      if(!validateRequired(lastName.value)){showFieldError(lastName,'请输入姓');valid=false;}
+      if(!validateRequired(firstName.value)){showFieldError(firstName,'请输入名');valid=false;}
+      if(!agree.checked){showToast('请先同意服务条款','error');valid=false;}
+      if(!valid)return;
+      const btn=document.getElementById('payBtn');
+      btn.disabled=true;btn.textContent='支付处理中...';
+      setTimeout(()=>{
+        btn.disabled=false;btn.textContent='确认支付';
+        // Generate order ID
+        const orderId='NC-'+new Date().toISOString().slice(0,10).replace(/-/g,'')+'-'+Math.floor(10000+Math.random()*90000);
+        document.getElementById('successOrderId').textContent=orderId;
+        document.getElementById('successPlan').textContent=planData[selectedPlan].name;
+        const expiry=new Date();expiry.setMonth(expiry.getMonth()+(isYearly?12:1));
+        document.getElementById('successExpiry').textContent=expiry.getFullYear()+' 年 '+(expiry.getMonth()+1)+' 月 '+expiry.getDate()+' 日';
+        goToStep(3);
+      },2000);
+    });
+
+    updateSummary();
+  })();
+  </script>
+</body>
+</html>

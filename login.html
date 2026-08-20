@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>登录 / 注册 — NeuralCraft</title>
+  <meta name="description" content="登录 NeuralCraft AI 创意订阅平台，开启您的 AI 创意之旅。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-container">
+      <div class="auth-card">
+        <!-- Tabs -->
+        <div class="auth-tabs" style="display:flex;gap:var(--space-1);margin-bottom:var(--space-8);background:var(--bg-input);padding:4px;border-radius:10px">
+          <button class="auth-tab active" data-tab="login" style="flex:1;padding:var(--space-3) var(--space-4);border-radius:8px;font-size:var(--text-sm);font-weight:600;transition:all var(--duration-normal);background:var(--bg-card);color:var(--text-primary);border:none;cursor:pointer">登录</button>
+          <button class="auth-tab" data-tab="register" style="flex:1;padding:var(--space-3) var(--space-4);border-radius:8px;font-size:var(--text-sm);font-weight:600;transition:all var(--duration-normal);background:transparent;color:var(--text-muted);border:none;cursor:pointer">注册</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm" class="auth-form">
+          <div class="auth-header" style="margin-bottom:var(--space-6)">
+            <a href="index.html" class="logo" style="justify-content:center;margin-bottom:var(--space-4)"><span class="logo-icon">N</span><span>NeuralCraft</span></a>
+            <h1 style="font-family:var(--font-display);font-size:var(--text-2xl);font-weight:700;text-align:center;margin-bottom:var(--space-2)">欢迎回来</h1>
+            <p style="color:var(--text-secondary);font-size:var(--text-sm);text-align:center">登录您的账户，继续创作</p>
+          </div>
+          <div class="form-group">
+            <label class="form-label">邮箱地址</label>
+            <input type="email" class="form-input" id="loginEmail" placeholder="name@example.com" required>
+            <span class="form-error">请输入有效的邮箱地址</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">密码</label>
+            <input type="password" class="form-input" id="loginPassword" placeholder="输入您的密码" required minlength="6">
+            <span class="form-error">密码至少需要 6 位</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-6)">
+            <label class="checkbox"><input type="checkbox" id="rememberMe"><span>记住我</span></label>
+            <a href="#" style="font-size:var(--text-sm);color:var(--accent-gold)" onclick="showToast('请发送邮件至 support@neuralcraft.cn 重置密码')">忘记密码？</a>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg btn-block" id="loginBtn">登录</button>
+          <div class="auth-divider"><span>或通过以下方式</span></div>
+          <div style="display:flex;gap:var(--space-3)">
+            <button type="button" class="btn btn-secondary btn-block" onclick="showToast('微信登录功能即将上线')" style="gap:var(--space-2)">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a3 3 0 1 0 6 0 3 3 0 0 0-6 0"/><path d="M5.5 5.5A7.5 7.5 0 0 1 12 2a7.5 7.5 0 0 1 6.5 3.5"/><path d="M2 12a7.5 7.5 0 0 1 3.5-6.5"/><path d="M22 12a7.5 7.5 0 0 1-3.5 6.5"/></svg>
+              微信登录
+            </button>
+            <button type="button" class="btn btn-secondary btn-block" onclick="showToast('Google 登录功能即将上线')" style="gap:var(--space-2)">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v8"/><path d="M8 12h8"/></svg>
+              Google
+            </button>
+          </div>
+          <div class="auth-footer">
+            还没有账户？<a href="#" onclick="switchTab('register');return false">立即注册</a>
+          </div>
+        </form>
+
+        <!-- Register Form -->
+        <form id="registerForm" class="auth-form" style="display:none">
+          <div class="auth-header" style="margin-bottom:var(--space-6)">
+            <a href="index.html" class="logo" style="justify-content:center;margin-bottom:var(--space-4)"><span class="logo-icon">N</span><span>NeuralCraft</span></a>
+            <h1 style="font-family:var(--font-display);font-size:var(--text-2xl);font-weight:700;text-align:center;margin-bottom:var(--space-2)">创建账户</h1>
+            <p style="color:var(--text-secondary);font-size:var(--text-sm);text-align:center">14 天免费试用，无需信用卡</p>
+          </div>
+          <div class="form-group">
+            <label class="form-label">姓名</label>
+            <input type="text" class="form-input" id="regName" placeholder="您的姓名" required>
+            <span class="form-error">请输入您的姓名</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">邮箱地址</label>
+            <input type="email" class="form-input" id="regEmail" placeholder="name@example.com" required>
+            <span class="form-error">请输入有效的邮箱地址</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label">密码</label>
+            <input type="password" class="form-input" id="regPassword" placeholder="设置密码（至少 8 位）" required minlength="8">
+            <span class="form-error">密码至少需要 8 位</span>
+            <p class="form-hint">密码需包含字母和数字</p>
+          </div>
+          <div class="form-group">
+            <label class="form-label">确认密码</label>
+            <input type="password" class="form-input" id="regConfirmPassword" placeholder="再次输入密码" required>
+            <span class="form-error">两次输入的密码不一致</span>
+          </div>
+          <div class="form-group">
+            <label class="checkbox">
+              <input type="checkbox" id="agreeTerms" required>
+              <span>我已阅读并同意 <a href="terms.html" target="_blank">服务条款</a> 和 <a href="privacy.html" target="_blank">隐私政策</a></span>
+            </label>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg btn-block" id="registerBtn">创建账户</button>
+          <div class="auth-footer">
+            已有账户？<a href="#" onclick="switchTab('login');return false">立即登录</a>
+          </div>
+        </form>
+      </div>
+      <p style="text-align:center;margin-top:var(--space-6);font-size:var(--text-xs);color:var(--text-muted)">
+        <a href="index.html" style="color:var(--text-muted);transition:color var(--duration-fast)">← 返回首页</a>
+      </p>
+    </div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script>
+  (function(){
+    const tabs=document.querySelectorAll('.auth-tab');
+    const loginForm=document.getElementById('loginForm');
+    const registerForm=document.getElementById('registerForm');
+
+    window.switchTab=function(tab){
+      tabs.forEach(t=>{
+        t.classList.toggle('active',t.dataset.tab===tab);
+        if(t.dataset.tab===tab){t.style.background='var(--bg-card)';t.style.color='var(--text-primary)';}
+        else{t.style.background='transparent';t.style.color='var(--text-muted)';}
+      });
+      if(tab==='login'){loginForm.style.display='block';registerForm.style.display='none';}
+      else{loginForm.style.display='none';registerForm.style.display='block';}
+    };
+    tabs.forEach(tab=>tab.addEventListener('click',()=>switchTab(tab.dataset.tab)));
+
+    // Login
+    loginForm.addEventListener('submit',function(e){
+      e.preventDefault();
+      let valid=true;
+      const email=document.getElementById('loginEmail');
+      const password=document.getElementById('loginPassword');
+      clearFieldError(email);clearFieldError(password);
+      if(!validateEmail(email.value)){showFieldError(email,'请输入有效的邮箱地址');valid=false;}
+      if(password.value.length<6){showFieldError(password,'密码至少需要 6 位');valid=false;}
+      if(!valid)return;
+      const btn=document.getElementById('loginBtn');
+      btn.disabled=true;btn.textContent='登录中...';
+      setTimeout(()=>{
+        btn.disabled=false;btn.textContent='登录';
+        showToast('登录成功！正在跳转...','success');
+        setTimeout(()=>window.location.href='index.html',1500);
+      },1500);
+    });
+
+    // Register
+    registerForm.addEventListener('submit',function(e){
+      e.preventDefault();
+      let valid=true;
+      const name=document.getElementById('regName');
+      const email=document.getElementById('regEmail');
+      const password=document.getElementById('regPassword');
+      const confirm=document.getElementById('regConfirmPassword');
+      const agree=document.getElementById('agreeTerms');
+      [name,email,password,confirm].forEach(clearFieldError);
+      if(!validateRequired(name.value)){showFieldError(name,'请输入您的姓名');valid=false;}
+      if(!validateEmail(email.value)){showFieldError(email,'请输入有效的邮箱地址');valid=false;}
+      if(password.value.length<8){showFieldError(password,'密码至少需要 8 位');valid=false;}
+      else if(!/\d/.test(password.value)||!/[a-zA-Z]/.test(password.value)){showFieldError(password,'密码需同时包含字母和数字');valid=false;}
+      if(confirm.value!==password.value){showFieldError(confirm,'两次输入的密码不一致');valid=false;}
+      if(!agree.checked){showToast('请先同意服务条款和隐私政策','error');valid=false;}
+      if(!valid)return;
+      const btn=document.getElementById('registerBtn');
+      btn.disabled=true;btn.textContent='创建中...';
+      setTimeout(()=>{
+        btn.disabled=false;btn.textContent='创建账户';
+        showToast('注册成功！欢迎加入 NeuralCraft','success');
+        setTimeout(()=>window.location.href='index.html',1500);
+      },1500);
+    });
+  })();
+  </script>
+</body>
+</html>
